@@ -25,6 +25,18 @@ No-reference scores on UIEB **Challenging-60** (higher is better):
 
 The VAE ceiling is 25.6 dB (encode → decode only, with no diffusion), which explains why LDM is lower. Full tables are in `experiments_sampler/*/summary.md`. Plots are in `analysis/plots/`.
 
+## Demo Results
+
+The **Compare all** page of the Gradio demo (`demo/app.py`). You upload a raw underwater photo and, optionally, its clean reference:
+
+![Demo: upload raw photo and reference](docs/demo/compare_upload.png)
+
+All four models enhance the photo. With a reference, the page shows PSNR and SSIM. It always shows UIQM (change vs raw in brackets) and UCIQE:
+
+![Demo: outputs of all four models with metrics](docs/demo/compare_results.png)
+
+On this turtle photo, the **Wavelet** model gives the best PSNR (23.31 dB), SSIM (0.9221) and UIQM (3.081, +0.54 vs raw).
+
 ## Repository layout
 
 ```
