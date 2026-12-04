@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datasets (download UIEB yourself, see README)
+dataset/
+datasets/
+
+# Weights (download checkpoints.zip from the GitHub Release, see README)
+*.pth
+*.pt
+*.ckpt
+*.zip
+
+# Outputs
+experiments/
+experiments_test/
+experiments_sampler/*/grids/
+experiments_sampler/*/images/
+.gradio/
+wandb/
+tb_logger/
+
+# Secrets
+.env

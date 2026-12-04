@@ -1,0 +1,112 @@
+{
+    "name": "ldm_underwater_128_test",
+    "phase": "val",
+    "gpu_ids": [
+        0
+    ],
+    "path": {
+        "stage": "test",
+        "log": "logs",
+        "tb_logger": "tb_logger",
+        "results": "results",
+        "checkpoint": "checkpoint",
+        "resume_state": "experiments_train/ldm_underwater_128_261113_055052/checkpoint/I500000_E10000"
+    },
+    "datasets": {
+        "train": {
+            "name": "Water",
+            "mode": "HR",
+            "dataroot": "dataset/UIEB_128/train",
+            "datatype": "img",
+            "l_resolution": 16,
+            "r_resolution": 128,
+            "batch_size": 16,
+            "num_workers": 4,
+            "use_shuffle": true,
+            "data_len": -1
+        },
+        "val": {
+            "name": "Water",
+            "mode": "HR",
+            "dataroot": "dataset/UIEB_128/test",
+            "datatype": "img",
+            "l_resolution": 16,
+            "r_resolution": 128,
+            "data_len": -1
+        }
+    },
+    "model": {
+        "which_model_G": "trans",
+        "finetune_norm": false,
+        "unet": {
+            "in_channel": 32,
+            "out_channel": 16,
+            "inner_channel": 48,
+            "norm_groups": 24,
+            "channel_multiplier": [
+                1,
+                2,
+                4,
+                8,
+                8
+            ],
+            "attn_res": [
+                16
+            ],
+            "res_blocks": 2,
+            "dropout": 0.2
+        },
+        "beta_schedule": {
+            "train": {
+                "schedule": "linear",
+                "n_timestep": 2000,
+                "linear_start": 1e-06,
+                "linear_end": 0.01
+            },
+            "val": {
+                "schedule": "linear",
+                "n_timestep": 2000,
+                "linear_start": 1e-06,
+                "linear_end": 0.01
+            }
+        },
+        "diffusion": {
+            "image_size": 16,
+            "channels": 16,
+            "conditional": true
+        },
+        "latent": {
+            "enabled": true,
+            "pretrained": "AuraDiffusion/16ch-vae",
+            "subfolder": null,
+            "scale_factor": 1.172,
+            "shift_factor": 0.0,
+            "use_mean": true
+        },
+        "sampler": {
+            "type": "ddim_paper",
+            "steps": 10,
+            "order": 2,
+            "skip_type": "time_uniform"
+        }
+    },
+    "train": {
+        "n_iter": 500000,
+        "val_freq": 10000,
+        "save_checkpoint_freq": 10000,
+        "print_freq": 100,
+        "optimizer": {
+            "type": "adam",
+            "lr": 0.0001
+        },
+        "ema_scheduler": {
+            "enabled": true,
+            "step_start_ema": 5000,
+            "update_ema_every": 1,
+            "ema_decay": 0.9999
+        }
+    },
+    "wandb": {
+        "project": "underwater_ldm"
+    }
+}

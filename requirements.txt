@@ -1,0 +1,18 @@
+# Tested with Python 3.10 (versions below are the ones used for training and testing)
+torch==2.14.1
+torchvision==0.29.2
+numpy==2.2.6
+pandas==2.3.3
+tqdm==4.70.1
+lmdb==3.0.0
+opencv-python==5.0.0.93
+pillow==12.3.0
+tensorboardX==2.6.5
+wandb==0.31.0
+diffusers==0.41.0        # only for the VAE-LDM model
+huggingface_hub==1.33.0
+safetensors==0.8.0
+scipy==1.15.3            # UIQM / UCIQE
+scikit-image==0.25.2     # UCIQE
+matplotlib==3.10.9       # plots
+gradio==6.32.0           # demo
